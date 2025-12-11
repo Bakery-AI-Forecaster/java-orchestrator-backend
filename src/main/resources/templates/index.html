@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: ~{/}}">
+<body>
+
+<div id="content" th:fragment="content">
+    <!-- Убрали .border, добавили .shadow-soft -->
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-soft">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Панель Управления</h1>
+            <p class="col-md-8 fs-4" th:text="${message}">Тут будет сообщение из контроллера.</p>
+            <a th:href="@{/plan}" class="btn btn-polytech-outline btn-lg" type="button">Перейти к Плану</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
