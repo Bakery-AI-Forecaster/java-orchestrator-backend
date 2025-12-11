@@ -17,6 +17,17 @@
         </div>
     </div>
 
+    <!-- Кнопка для ручной генерации плана -->
+    <div class="mb-4" th:if="${!planFound or (planFound and plan.canBeApproved)}">
+        <form th:action="@{/plan/generate}" method="post">
+            <!-- Передаем текущую выбранную дату в контроллер -->
+            <input type="hidden" name="date" th:value="${currentDate}">
+            <button type="submit" class="btn btn-secondary">
+                Сгенерировать/Пересчитать план на выбранную дату
+            </button>
+        </form>
+    </div>
+
     <!-- Блок для отображения Flash-сообщений -->
     <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-soft" role="alert">
         <span th:text="${successMessage}"></span>

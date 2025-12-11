@@ -5,8 +5,10 @@ import com.bakery.forecaster.dto.view.UpdatePlanForm;
 import com.bakery.forecaster.mapper.PlanMapper;
 import com.bakery.forecaster.model.ForecastPlan;
 import com.bakery.forecaster.repository.ForecastPlanRepository;
+import com.bakery.forecaster.service.OrchestratorService;
 import com.bakery.forecaster.service.PlanService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,10 +23,12 @@ import java.util.Optional;
 
 @Controller
 @RequiredArgsConstructor
+@Slf4j
 public class PlanController {
 
     private final PlanService planService;
     private final PlanMapper planMapper;
+    private final OrchestratorService orchestratorService;
 
     @GetMapping("/plan")
     public String showPlanPage(@RequestParam(name = "date", required = false)
@@ -93,5 +97,21 @@ public class PlanController {
                 .orElse(LocalDate.now());
 
         return "redirect:/plan?date=" + planDate;
+    }
+
+    @PostMapping("/plan/generate")
+    public String generatePlanForDate(@RequestParam("date")
+                                      @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+                                      LocalDate date,
+                                      RedirectAttributes redirectAttributes) {
+
+        log.info("Ручной запуск генерации плана на дату: {}", date);
+        orchestratorService.startNightlyProcess(date);
+
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Процесс генерации плана на " + date + " запущен в фоновом режиме. Результат появится через несколько секунд.");
+
+        // Перенаправляем обратно на страницу с той же датой
+        return "redirect:/plan?date=" + date;
     }
 }
