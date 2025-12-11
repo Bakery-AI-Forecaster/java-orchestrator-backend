@@ -83,7 +83,7 @@ public class PlanController {
 
         // В зависимости от результата, кладем РАЗНЫЕ сообщения
         if (isApproved) {
-            redirectAttributes.addFlashAttribute("successMessage", "План успешно утвержден и отправлен в систему бухучета!");
+            redirectAttributes.addFlashAttribute("successMessage", "План успешно утвержден и отправлен в систему 1С-Бухгалтерия!");
         } else {
             redirectAttributes.addFlashAttribute("errorMessage", "Этот план уже был утвержден ранее и не может быть изменен.");
         }

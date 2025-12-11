@@ -2,6 +2,8 @@ package com.bakery.forecaster.controller;
 
 import com.bakery.forecaster.dto.ml.MlCallbackPayloadDto;
 import com.bakery.forecaster.service.OrchestratorService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/integration")
 @RequiredArgsConstructor
 @Slf4j
+@Tag(name = "Интеграционные Webhooks", description = "Эндпоинты, которые вызываются внешними системами")
 public class IntegrationCallbackController {
 
     private final OrchestratorService orchestratorService;
@@ -24,6 +27,8 @@ public class IntegrationCallbackController {
      * @return 200 OK в случае успешного приема.
      */
     @PostMapping("/model-callback")
+    @Operation(summary = "Callback от ML-сервиса",
+            description = "Принимает результат асинхронного обучения модели и запускает Фазу 2 (получение прогноза)")
     public ResponseEntity<Void> handleModelCallback(@RequestBody MlCallbackPayloadDto payload) {
         log.info("Получен callback от ML-сервиса. Статус: {}, Сообщение: {}", payload.getStatus(), payload.getMessage());
 

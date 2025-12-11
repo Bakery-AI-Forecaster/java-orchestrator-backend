@@ -3,7 +3,7 @@
 -- =======================================================
 -- Логин: manager, Пароль: password
 INSERT INTO users (username, password, role)
-VALUES ('manager', '$2a$10$wW/i8.a8.I.S./.S./.S./.S./.S./.S./.S./.S./.S./.S./.S', 'MANAGER');
+VALUES ('manager', '$2a$10$slYQmyNdGzTn7ZLBXBChFOC9f6kFjAqPhccnP6DxlWXx2lPk1C3G6', 'MANAGER');
 
 
 -- =======================================================

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: ~{/}}" >
+<body>
+
+<div id="content" th:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-soft">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Вход в систему</h3>
+
+                    <!-- Сообщение об ошибке -->
+                    <div th:if="${param.error}" class="alert alert-danger">
+                        Неверный логин или пароль.
+                    </div>
+                    <!-- Сообщение о выходе -->
+                    <div th:if="${param.logout}" class="alert alert-success">
+                        Вы успешно вышли из системы.
+                    </div>
+
+                    <!-- Форма входа. action="/login" и имена полей "username", "password" ОБЯЗАТЕЛЬНЫ -->
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Логин</label>
+                            <input type="text" id="username" name="username" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Пароль</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-polytech-outline">Войти</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

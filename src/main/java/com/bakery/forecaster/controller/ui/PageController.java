@@ -13,4 +13,9 @@ public class PageController {
         model.addAttribute("message", "Добро пожаловать в систему прогнозирования!");
         return "index";
     }
+
+    @GetMapping("/login")
+    public String showLoginPage() {
+        return "login"; // Возвращаем имя шаблона login.html
+    }
 }
